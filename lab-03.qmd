@@ -85,20 +85,9 @@ gitcreds::gitcreds_set()
 6.  Create your GitHub repository \AddToHookNext{env/Highlighting/begin}{\small}
 
 ```{r, echo=T, eval=F}
-#| label: create github repo
-#|usethis::use_git_config( user.name = "Your Name", user.email = "your_email@domain.com"
-system("where git")
-
-system('git config --list --show-origin')
-
-system('git config --local user.name "AaryanThakkar713"') system('git config --local user.email "athakkar45@gatech.edu"')
-
-system('git config --get user.name', intern = TRUE) system('git config --get user.email', intern = TRUE)
-
-system("git add -A") system('git commit -m "Initial commit"') system("git branch -M main")
-
-system("git log --oneline -1", intern = TRUE) system("git branch --show-current", intern = TRUE)
-usethis::use_github()
+# label: create github repo
+#usethis::use_git_config( user.name = "Your Name", user.email = "your_email@domain.com"
+#usethis::use_github()
 ```
 
 #2 Exercise 2: Collaborating with GitHub
@@ -408,6 +397,21 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 1
+library(tidyverse)
+ 
+library(ggplot2)
+library(scales)
+
+data <- cps
+
+ggplot(data, aes(x = educ, y = hrslastwk)) +
+  geom_segment(aes(x = educ, xend = educ, y = 0, yend = hrslastwk)) +
+  geom_point(size = 2, color = "red", fill = alpha("orange", 0.3),
+             alpha = 0.7, shape = 21, stroke = 2) +
+  xlab("Education") +
+  ylab("Hours Worked Last Week") +
+  ggtitle("Hours Worked vs Education")
+
 
 ```
 
@@ -415,7 +419,12 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 2
+if (!requireNamespace("beeswarm", quietly = TRUE)) {
+  install.packages("beeswarm")
+}
 
+library(beeswarm)
+beeswarm(cps$hrslastwk)
 ```
 
 # Wrapping up
@@ -451,7 +460,7 @@ To submit your assignment:
 # Grading
 
 | Component                                                          | Points |
-|:-------------------------------------------------------------------|:-------|
+|:---------------------------------------------------------|:-------------|
 | Exercise 1                                                         | 5      |
 | Exercise 2                                                         | 5      |
 | Exercise 3                                                         | 80     |

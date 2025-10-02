@@ -109,6 +109,11 @@ There's a package manager named `pacman` that can handle the package installatio
 # load and install package if necessary
 if (!require("pacman")) install.packages("pacman")
 pacman::p_load(probstats4econ,tidyverse,ggplot2,knitr)
+install.packages("RColorBrewer")
+library(RColorBrewer)
+install.packages("kableExtra")
+library(kableExtra)
+
 
 ```
 
